@@ -1,0 +1,5 @@
+{
+  "name": "Pose Timer",
+  "description": "A focused, distraction-free gesture drawing tool for artists. Features timed sessions, custom image libraries, warm-up modes, and AI-generated pose references.",
+  "requestFramePermissions": []
+}
