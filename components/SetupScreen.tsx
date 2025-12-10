@@ -1,3 +1,4 @@
+
 import React, { useState, useEffect } from 'react';
 import { SessionConfig, ImageSourceType } from '../types';
 import { Button } from './Button';
@@ -82,12 +83,16 @@ export const SetupScreen: React.FC<SetupScreenProps> = ({ onStart, language, set
           <div>
             <div className="flex justify-between mb-2">
               <label className="text-sm font-medium text-neutral-300">{t.poseDuration}</label>
-              <span className="text-indigo-400 font-bold">{config.durationPerPose}{t.secondsShort}</span>
+              <span className="text-indigo-400 font-bold">
+                {config.durationPerPose >= 60 
+                  ? `${Math.floor(config.durationPerPose / 60)}${t.minutesShort}${config.durationPerPose % 60 > 0 ? ` ${config.durationPerPose % 60}${t.secondsShort}` : ''}`
+                  : `${config.durationPerPose}${t.secondsShort}`}
+              </span>
             </div>
             <input 
               type="range" 
               min="10" 
-              max="600" 
+              max="1800" 
               step="10" 
               value={config.durationPerPose}
               onChange={(e) => setConfig({...config, durationPerPose: parseInt(e.target.value)})}
@@ -95,8 +100,8 @@ export const SetupScreen: React.FC<SetupScreenProps> = ({ onStart, language, set
             />
             <div className="flex justify-between text-xs text-neutral-600 mt-1">
               <span>10{t.secondsShort}</span>
-              <span>5{t.minutesShort}</span>
-              <span>10{t.minutesShort}</span>
+              <span>15{t.minutesShort}</span>
+              <span>30{t.minutesShort}</span>
             </div>
           </div>
 
@@ -109,12 +114,17 @@ export const SetupScreen: React.FC<SetupScreenProps> = ({ onStart, language, set
             <input 
               type="range" 
               min="5" 
-              max="120" 
+              max="240" 
               step="5" 
               value={config.totalDuration}
               onChange={(e) => setConfig({...config, totalDuration: parseInt(e.target.value)})}
               className="w-full h-2 bg-neutral-800 rounded-lg appearance-none cursor-pointer accent-indigo-500"
             />
+            <div className="flex justify-between text-xs text-neutral-600 mt-1">
+              <span>5{t.minutesShort}</span>
+              <span>2{t.hoursShort}</span>
+              <span>4{t.hoursShort}</span>
+            </div>
           </div>
 
           {/* Toggles */}

@@ -33,6 +33,7 @@ export const translations = {
     session: "Session",
     secondsShort: "s",
     minutesShort: "m",
+    hoursShort: "h",
     countFiles: "files selected",
     language: "Language",
     categories: {
@@ -74,6 +75,7 @@ export const translations = {
     session: "总时长",
     secondsShort: "秒",
     minutesShort: "分",
+    hoursShort: "小时",
     countFiles: "个文件已选",
     language: "语言",
     categories: {

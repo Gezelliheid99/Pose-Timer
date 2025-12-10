@@ -180,8 +180,15 @@ export const PlayerScreen: React.FC<PlayerScreenProps> = ({ config, playlist: in
         </div>
         
         <div className="flex flex-col items-end">
-          <div className="text-6xl font-bold font-mono tracking-tighter text-white drop-shadow-lg">
-            {formatTime(timeLeftInPose)}
+          <div className="flex items-baseline gap-4">
+            {isPaused && (
+                <span className="text-xl font-bold tracking-widest text-indigo-400 animate-pulse border-2 border-indigo-400 px-2 rounded">
+                    {t.paused}
+                </span>
+            )}
+            <div className={`text-6xl font-bold font-mono tracking-tighter drop-shadow-lg transition-colors ${isPaused ? 'text-neutral-500' : 'text-white'}`}>
+                {formatTime(timeLeftInPose)}
+            </div>
           </div>
           <div className="flex items-center gap-2 text-neutral-400 text-sm font-medium bg-black/30 px-3 py-1 rounded-full backdrop-blur-sm mt-2">
             <Clock size={14} /> 
@@ -229,15 +236,6 @@ export const PlayerScreen: React.FC<PlayerScreenProps> = ({ config, playlist: in
             </button>
         </div>
       </div>
-
-      {/* Pause Overlay */}
-      {isPaused && (
-        <div className="absolute inset-0 bg-black/40 backdrop-blur-sm flex items-center justify-center z-40 pointer-events-none">
-            <div className="text-4xl font-bold text-white tracking-widest uppercase border-4 border-white px-8 py-4">
-                {t.paused}
-            </div>
-        </div>
-      )}
     </div>
   );
 };
